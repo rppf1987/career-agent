@@ -1,0 +1,72 @@
+# Preferências de busca de vagas e otimização de perfil
+# Copie para config/preferences.yaml (ou execute `career-agent init`) e personalize.
+
+candidate:
+  target_roles:
+    - "Senior Software Engineer"
+    - "Backend Engineer"
+    - "AI Engineer"
+  seniority:
+    - "Senior"
+    - "Staff"
+    - "Pleno"
+  locations:
+    - "Remote"
+    - "Brazil"
+    - "São Paulo"
+  remote_only: true
+  languages:
+    - "Portuguese"
+    - "English"
+  must_have_skills:
+    - "Python"
+    - "APIs"
+  nice_to_have_skills:
+    - "LLMs"
+    - "Docker"
+    - "PostgreSQL"
+    - "TypeScript"
+  exclude_keywords:
+    - "Estágio"
+    - "Intern"
+    - "Unpaid"
+  min_match_score: 60
+
+sources:
+  # APIs 100% públicas e gratuitas (sem login no LinkedIn, zero risco para a conta)
+  remotive:
+    enabled: true
+    max_results: 30
+  arbeitnow:
+    enabled: true
+    max_results: 30
+  # Quadros públicos de empresas (Greenhouse e Lever - API oficial pública)
+  greenhouse_boards:
+    enabled: true
+    companies:
+      - "nubank"
+      - "stripe"
+      - "gitlab"
+      - "figma"
+  lever_boards:
+    enabled: false
+    companies: []
+  # Agregadores opcionais (ativados automaticamente se as chaves estiverem no .env)
+  adzuna:
+    enabled: true
+    country: "br"
+    max_results: 25
+  jsearch:
+    enabled: true
+    max_results: 20
+
+scheduler:
+  # Execução autônoma em formato cron (padrão: todos os dias às 08:30)
+  cron: "30 8 * * *"
+  timezone: "America/Sao_Paulo"
+  max_jobs_to_score_per_run: 40
+
+profile:
+  source_path: "data/profile.md"
+  linkedin_profile_url: "https://www.linkedin.com/in/seu-usuario/"
+  target_language: "pt-BR"
